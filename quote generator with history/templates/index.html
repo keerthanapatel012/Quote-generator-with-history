@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Quote Generator</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Quote Generator with History</h1>
+
+<div class="quote-box">
+
+<p>"{{ quote }}"</p>
+
+<h3>- {{ author }}</h3>
+
+</div>
+
+<a href="/">
+<button>Generate New Quote</button>
+</a>
+
+<h2>Quote History</h2>
+
+<table>
+
+<tr>
+
+<th>Quote</th>
+
+<th>Author</th>
+
+</tr>
+
+{% for q in history %}
+
+<tr>
+
+<td>{{ q[0] }}</td>
+
+<td>{{ q[1] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>
